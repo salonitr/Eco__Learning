@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Dashboard</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body id="quizbody">
+     <header class="header">
+        <div class="logo">ECO LEARN </div>
+        <nav class="navbar">
+            <a href="index.html" id="homeButton" class="nav-link">Home</a>
+            <a href="learning.html" id="doctorsButton" class="nav-link">Learning Topics</a>
+            <a href="quizes.html" id="featuredButton" class="nav-link">Quizzes</a>
+            <a href="progress.html" class="nav-link">Progress Tracking</a>
+            <!-- Updated this link to navigate to status.html -->
+            <a href="todo.html" id="statusButton" class="nav-link">Activities</a>
+            <a href="login.html" id="loginSignupButton" class="nav-link">Login/Signup</a>
+            <a href="profile.html" id="registerButton" class="register-link">Profile</a>
+        </nav>
+    </header>
+  <div class="quiz-wrapper">
+    <h1 class="quiz-title">🧠 Environmental Quiz Topics</h1>
+    <div class="quiz-list">
+      <div class="quiz-block" onclick="startQuiz('climate')">
+        <h3>Climate Change</h3>
+        <p>Score: <span id="score-climate">0</span>/10</p>
+      </div>
+      <div class="quiz-block" onclick="startQuiz('pollution')">
+        <h3>Pollution</h3>
+        <p>Score: <span id="score-pollution">0</span>/10</p>
+      </div>
+      <div class="quiz-block" onclick="startQuiz('biodiversity')">
+        <h3>Wildlife & Biodiversity</h3>
+        <p>Score: <span id="score-biodiversity">0</span>/10</p>
+      </div>
+      <div class="quiz-block" onclick="startQuiz('energy')">
+        <h3>Renewable Energy</h3>
+        <p>Score: <span id="score-energy">0</span>/10</p>
+      </div>
+      <div class="quiz-block" onclick="startQuiz('waste')">
+        <h3>Waste Management</h3>
+        <p>Score: <span id="score-waste">0</span>/10</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function startQuiz(topic) {
+      window.location.href = `quiz.html?topic=${topic}`;
+    }
+
+    const topics = ['climate', 'pollution', 'biodiversity', 'energy', 'waste'];
+    topics.forEach(topic => {
+      const score = localStorage.getItem(`score-${topic}`) || 0;
+      document.getElementById(`score-${topic}`).textContent = score;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ECO LEARN</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    
+  <div class="auth-wrapper">
+    <h2 id="formTitle">🔐 Login</h2>
+
+    <div id="signupFields" style="display: none;">
+      <input type="text" id="name" placeholder="Full Name" />
+      <input type="file" id="image" accept="image/*" />
+    </div>
+
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" />
+
+    <button onclick="handleSubmit()">Submit</button>
+    <p>
+      <span id="toggleText">Don't have an account?</span>
+      <a href="#" onclick="toggleForm()">Signup</a>
+    </p>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

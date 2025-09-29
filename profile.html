@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Profile</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <h2>👤 Your Profile</h2>
+    <img id="profileImage" src="" alt="Profile Image" />
+    <p><strong>Name:</strong> <span id="profileName"></span></p>
+    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+    <button onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    const isLoggedIn = localStorage.getItem("loggedIn");
+
+    if (!user || !isLoggedIn) {
+      alert("Please login first.");
+      window.location.href = "auth.html";
+    } else {
+      document.getElementById("profileName").textContent = user.name;
+      document.getElementById("profileEmail").textContent = user.email;
+      document.getElementById("profileImage").src = user.image;
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "auth.html";
+    }
+  </script>
+</body>
+</html>

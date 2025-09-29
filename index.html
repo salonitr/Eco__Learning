@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Search</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="logo">ECO LEARN </div>
+        <nav class="navbar">
+          <div class="nav-left"> <a href="#home" id="homeButton" class="nav-link">Home</a>
+            <a href="learning.html" id="doctorsButton" class="nav-link">Learning Topics</a>
+            <a href="quizes.html" id="featuredButton" class="nav-link">Quizzes</a>
+            <a href="progress.html" class="nav-link">Progress Tracking</a>
+             <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+            <!-- Updated this link to navigate to status.html -->
+            <a href="todo.html" id="statusButton" class="nav-link">Activities</a></div>
+           
+             <div class="nav-right">
+    <div class="dropdown">
+      <button class="dropdown-toggle">☰</button>
+      <div class="dropdown-menu">
+        <a href="login.html" class="nav-link">Login/Signup</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </div>
+    </div>
+  </div>
+
+        </nav>
+    </header>
+
+    <!-- Main Section -->
+    <section class="main-section" id="home">
+        <div class="search-section">
+            <h1>FIND LEARNING QUIZES</h1>
+            <p>Search by topics.</p>
+            <div class="search-bars">
+                <input type="text" id="searchInput" placeholder="Search by Topic">
+                <button id="searchButton"onclick="searchTopic()">Search</button>
+            </div>
+            <div id="results"></div>
+        </div>
+    </section>
+
+    <!-- Consult Section -->
+    <section class="consult-section" id="doctors">
+        <h1>🌱 Eco Events Calendar</h1>
+  <div class="scroll-container" id="events-container"></div>
+
+  <div id="event-popup" class="popup hidden">
+    <h2 id="popup-title"></h2>
+    <p id="popup-date"></p>
+    <p id="popup-description"></p>
+    <input type="text" id="nameInput" placeholder="Enter your name to register" />
+    <button onclick="register()">Register</button>
+    <button onclick="closePopup()">Close</button>
+  </div>
+
+  <script src="script.js"></script>
+    </section>
+
+    <!-- Featured Doctors Section -->
+    <section class="featured-doctors" id="featured">
+       <!-- Activities Section -->
+<div class="activities-section">
+  <h2>Interactive Activities</h2>
+  <p>Try our gamified activities to learn and have fun!</p>
+  <div class="activity-cards">
+
+    <div class="activity-card" onclick="window.location.href='carbon_calculator.html'">
+      <img src="https://th.bing.com/th/id/OIP.7mvDgtj0J8wpmVKc1uot4AAAAA?w=261&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Carbon Footprint Calculator">
+      <h3>Carbon Footprints Calculator</h3>
+      <p>Calculate your personal carbon footprint.</p>
+    </div>
+
+    <div class="activity-card" onclick="window.location.href='tic_tac_toe.html'">
+      <img src="https://th.bing.com/th/id/OIP.lE5uKg2ggB87aTbh2uWbGAHaFn?w=236&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Tic Tac Toe">
+      <h3>Tic Tac Toe</h3>
+      <p>Play Tic Tac Toe and challenge your friends.</p>
+    </div>
+
+    <div class="activity-card" onclick="window.location.href='plant_tree.html'">
+      <img src="https://th.bing.com/th/id/OIP.S6WfEPA_FR2y-5t4qbruKQHaF0?w=148&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="How to Plant a Tree">
+      <h3>How to Plant a Tree</h3>
+      <p>Learn the correct steps to plant a tree.</p>
+    </div>
+
+    <div class="activity-card" onclick="window.location.href='drag_drop.html'">
+      <img src="https://th.bing.com/th/id/OIP.eVH1nArpQWBGocPn7Tr-OwAAAA?w=184&h=183&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Drag-and-Drop Sorting">
+      <h3>Drag-and-Drop Sorting</h3>
+      <p>Sort items like waste or animals into correct categories.</p>
+    </div>
+
+  </div>
+</div>
+
+    </section>
+    <section class="book-appointment" id="book-appointment">
+        <div class="appointment-content">
+            <h2>LEARNING WITH ENJOYMENT!!</h2>
+            <a href="https://youtu.be/JgvDuLcL4yQ" class="arrow-link">
+                <img src="https://img.freepik.com/premium-vector/blue-arrow-with-blue-arrow-pointing-up_941526-22218.jpg?uid=R181840545&ga=GA1.1.1974097157.1713177227&semt=ais_incoming_vrsd" alt="Arrow">
+            </a>
+        </div>
+    </section>
+    <section><div class="chart-section">
+  <h2>📊 Your Quiz Performance</h2>
+  <canvas id="scoreChart" width="400" height="250"></canvas>
+</div></section>
+<script>
+  const topics = ["climate", "pollution", "biodiversity", "energy", "waste"];
+  const scores = topics.map(topic => {
+    const score = localStorage.getItem(`score-${topic}`);
+    return score ? parseInt(score) : 0;
+  });
+
+  const ctx = document.getElementById("scoreChart").getContext("2d");
+  new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: topics.map(t => t.charAt(0).toUpperCase() + t.slice(1)),
+      datasets: [{
+        label: "Your Score",
+        data: scores,
+        backgroundColor: "#27ae60"
+      }]
+    },
+    options: {
+      scales: {
+        y: { beginAtZero: true, max: 10 }
+      },
+      plugins: {
+        legend: { display: false }
+      }
+    }
+  });
+</script>
+    <!-- Benefits of Healthy Tips Section -->
+    <section class="benefits-section" id="benefits">
+        <div class="benefits-header">
+            <p>Discover the advantages of Eco_Learn.</p>
+             <a href="https://youtu.be/OqHp03RRTDs" class="arrow-link"></a>
+        </div>
+        <ul class="benefits-list">
+            <li><strong>Enhanced Engagemen:</strong>Students are more likely to interact regularly with the app, reinforcing eco-friendly habits.</li>
+            <li><strong> Improved Retention of Concepts:</strong> Interactive tasks (e.g., sorting waste, planting virtual trees, eco-quests) help students retain environmental knowledge better than passive reading.</li>
+            <li><strong>Real-World Skill Development:</strong> Simulations and role-play scenarios prepare them for real-life decision-making.</li>
+            <li><strong> Behavioral Change Through Motivation:</strong>Progress tracking and rewards encourage students to adopt sustainable behaviors in daily life.</li>
+            <li><strong> Data-Driven Insights for Educators:</strong> Application often include dashboards that show eco-scores, completed missions, and learning milestones.</li>
+        </ul>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

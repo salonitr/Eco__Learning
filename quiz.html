@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body id="quizbody">
+     <header class="header">
+        <div class="logo">ECO LEARN </div>
+        <nav class="navbar">
+            <a href="index.html
+            " id="homeButton" class="nav-link">Home</a>
+            <a href="learning.html" id="doctorsButton" class="nav-link">Learning Topics</a>
+            <a href="quizes.html" id="featuredButton" class="nav-link">Quizzes</a>
+            <a href="progress.html" class="nav-link">Progress Tracking</a>
+            <!-- Updated this link to navigate to status.html -->
+            <a href="todo.html" id="statusButton" class="nav-link">Activities</a>
+            <a href="login.html" id="loginSignupButton" class="nav-link">Login/Signup</a>
+            <a href="profile.html" id="registerButton" class="register-link">Profile</a>
+        </nav>
+    </header>
+  <div class="quiz-wrapper">
+    <h1 class="quiz-title" id="quizTopic">🌍 Quiz</h1>
+    <div id="questionBox" class="quiz-question"></div>
+    <button id="submitBtn" onclick="submitAnswer()">Submit Answer</button>
+    <div id="quizResult" class="quiz-result"></div>
+    <button onclick="goBack()" class="back-button">⬅ Back to Topics</button>
+  </div>
+  <script src="quiz.js"></script>
+</body>
+</html>

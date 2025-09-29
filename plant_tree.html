@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Plant a Tree Game</title>
+  <link rel="stylesheet" href="plant.css">
+</head>
+<body>
+    
+   
+  <div class="tree-wrapper">
+    <h1 class="tree-title">🌳 Plant a Tree Game</h1>
+    <p class="tree-instructions">Drag the steps into the correct order to grow your tree!</p>
+
+    <div class="tree-steps">
+      <div class="tree-step" draggable="true">Dig a hole</div>
+      <div class="tree-step" draggable="true">Place the sapling</div>
+      <div class="tree-step" draggable="true">Water the sapling</div>
+      <div class="tree-step" draggable="true">Add compost</div>
+      <div class="tree-step" draggable="true">Cover with soil</div>
+    </div>
+
+    <div class="tree-dropzone" id="dropzone">
+      <!-- Steps will be dropped here -->
+    </div>
+
+    <button class="tree-check" onclick="checkOrder()">Check Order</button>
+    <div class="tree-result" id="result"></div>
+  </div>
+
+  <script src="plant.js"></script>
+</body>
+</html>

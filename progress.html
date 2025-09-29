@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Progress Tracker</title>
+  <link rel="stylesheet" href="quiz.css">
+  <style>
+    .progress-wrapper {
+      max-width: 700px;
+      margin: auto;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .progress-title {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .progress-bar-container {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .progress-label {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      background: #ecf0f1;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 25px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #27ae60;
+      width: 0%;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      transition: width 1s ease;
+    }
+
+    .back-button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .back-button:hover {
+      background: #2471a3;
+    }
+  </style>
+</head>
+<body>
+     <header class="header">
+        <div class="logo">ECO LEARN </div>
+        <nav class="navbar">
+            <a href="index.html" id="homeButton" class="nav-link">Home</a>
+            <a href="learning.html" id="doctorsButton" class="nav-link">Learning Topics</a>
+            <a href="quizes.html" id="featuredButton" class="nav-link">Quizzes</a>
+            <a href="progress.html" class="nav-link">Progress Tracking</a>
+            <!-- Updated this link to navigate to status.html -->
+            <a href="todo.html" id="statusButton" class="nav-link">Activities</a>
+            <a href="login.html" id="loginSignupButton" class="nav-link">Login/Signup</a>
+            <a href="profile.html" id="registerButton" class="register-link">Profile</a>
+        </nav>
+    </header>
+  <div class="progress-wrapper">
+    <h1 class="progress-title">📊 Your Quiz Progress</h1>
+
+    <div class="progress-bar-container">
+      <div class="progress-label">Climate Change</div>
+      <div class="progress-bar"><div id="bar-climate" class="progress-fill">0/10</div></div>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-label">Pollution</div>
+      <div class="progress-bar"><div id="bar-pollution" class="progress-fill">0/10</div></div>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-label">Wildlife & Biodiversity</div>
+      <div class="progress-bar"><div id="bar-biodiversity" class="progress-fill">0/10</div></div>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-label">Renewable Energy</div>
+      <div class="progress-bar"><div id="bar-energy" class="progress-fill">0/10</div></div>
+    </div>
+
+    <div class="progress-bar-container">
+      <div class="progress-label">Waste Management</div>
+      <div class="progress-bar"><div id="bar-waste" class="progress-fill">0/10</div></div>
+    </div>
+
+    <button onclick="goBack()" class="back-button">⬅ Back to Dashboard</button>
+  </div>
+
+  <script>
+    const topics = ['climate', 'pollution', 'biodiversity', 'energy', 'waste'];
+
+    topics.forEach(topic => {
+      const score = parseInt(localStorage.getItem(`score-${topic}`)) || 0;
+      const bar = document.getElementById(`bar-${topic}`);
+      const percent = (score / 10) * 100;
+      bar.style.width = `${percent}%`;
+      bar.textContent = `${score}/10`;
+    });
+
+    function goBack() {
+      window.location.href = "quizes.html";
+    }
+  </script>
+</body>
+</html>

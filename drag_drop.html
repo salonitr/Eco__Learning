@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Drag-and-Drop Sorting Game</title>
+  <link rel="stylesheet" href="drag.css">
+</head>
+<body>
+     
+  <div class="sort-wrapper">
+    <h1 class="sort-title">♻️ Drag-and-Drop Sorting Game</h1>
+    <p class="sort-instructions">Drag each item into the correct category bin.</p>
+
+    <div class="sort-items">
+      <div class="sort-item" draggable="true" data-category="organic">Banana Peel</div>
+      <div class="sort-item" draggable="true" data-category="recyclable">Plastic Bottle</div>
+      <div class="sort-item" draggable="true" data-category="organic">Apple Core</div>
+      <div class="sort-item" draggable="true" data-category="recyclable">Newspaper</div>
+      <div class="sort-item" draggable="true" data-category="hazardous">Battery</div>
+    </div>
+
+    <div class="sort-bins">
+      <div class="sort-bin" data-bin="organic">Organic Waste</div>
+      <div class="sort-bin" data-bin="recyclable">Recyclables</div>
+      <div class="sort-bin" data-bin="hazardous">Hazardous Waste</div>
+    </div>
+
+    <button class="sort-check" onclick="checkSorting()">Check Answers</button>
+    <div class="sort-result" id="result"></div>
+
+    <script src="drag.js"></script>
+  </div>
+</body>
+</html>

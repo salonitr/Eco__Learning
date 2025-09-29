@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leaderboard</title>
+  <link rel="stylesheet" href="leaderboard.css">
+</head>
+<body>
+  <div class="board-wrapper">
+    <h2>🏆 Quiz Leaderboard</h2>
+
+    <!-- 🔍 Date Filter Section -->
+    <div class="filter-section">
+      <label>From: <input type="date" id="fromDate"></label>
+      <label>To: <input type="date" id="toDate"></label>
+      <button onclick="filterByDate()">📅 Filter</button>
+    </div>
+
+    <!-- 🏆 Leaderboard Table -->
+    <table id="leaderboardTable">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Name</th>
+          <th>Topic</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <button onclick="goHome()">🏠 Go to Home</button>
+  </div>
+
+  <script src="leaderboard.js"></script>
+</body>
+</html>
